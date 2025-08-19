@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Responsive Registration Form | CodingLab </title>
+
+  <link rel="stylesheet" href="{% static 'css/registration.css' %}">
+  <style>
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Title section -->
+    <div class="title">Registration</div>
+    <div class="content">
+      <!-- Registration form -->
+      <form action="#" method="POST">
+          {% csrf_token %}
+
+        <div class="user-details">
+          <!-- Input for Full Name -->
+          <div class="input-box">
+            <span class="details">Username</span>
+            <input type="text" name="username" id="username" placeholder="Enter your username" required>
+          </div>
+          <!-- Input for Username -->
+
+          <!-- Input for Password -->
+          <div class="input-box">
+            <span class="details">Password</span>
+            <input type="password" name="password" id="password"  placeholder="Enter your password" required>
+          </div>
+
+          <!-- Input for Confirm Password -->
+          <div class="input-box">
+            <span class="details">Confirm Password</span>
+            <input type="password" name="password1" id="cpassword" placeholder="Confirm your password" required>
+          </div>
+
+          <div class="input-box">
+            <span class="country">Country:</span>
+  <select id="country" name="country" onchange="updateStates()">
+    <option value="" >--Select Country--</option>
+    <option value="USA">United States</option>
+    <option value="India">India</option>
+    <option value="Australia">Australia</option>
+  </select>
+          </div>
+
+  <div class="input-box">
+<span class="village">Email:</span>
+<input type="email" name="email"  placeholder="Enter your email" required>
+  </div>
+
+            <div class="input-box">
+  <span class="state">State:</span>
+  <select id="state" name="state">
+    <option value="">--Select State--</option>
+  </select>
+            </div>
+            <div class="input-box">
+            <span class="village">village</span>
+<input type="text" name="village" id="village" placeholder="Enter your village" required>
+
+          </div>
+        </div>
+
+        <!-- Submit button -->
+        <div class="button">
+          <input type="submit" value="Register" onclick="showAlert()">
+        </div>
+        <div class="signup-link">
+               Already registered? <a href="{%url 'login' %}">Log in now</a>
+            </div>
+        {% for msg in messages %}
+{{ msg }}
+{% endfor %}
+      </form>
+    </div>
+  </div>
+
+<script src="{% static 'js/script.js' %}"></script>
+<script>
+const statesByCountry = {
+  USA: [
+    "Alabama", "Alaska", "Arizona", "California", "Texas"
+  ],
+  India: [
+    "Andhra Pradesh", "Karnataka", "Maharashtra", "Tamil Nadu", "Uttar Pradesh"
+  ],
+  Australia: [
+    "New South Wales", "Queensland", "Victoria", "Western Australia"
+  ]
+};
+
+function updateStates() {
+  const countrySelect = document.getElementById("country");
+  const stateSelect = document.getElementById("state");
+  const selectedCountry = countrySelect.value;
+
+  // Clear previous options
+  stateSelect.innerHTML = '<option value="">--Select State--</option>';
+
+  if (statesByCountry[selectedCountry]) {
+    statesByCountry[selectedCountry].forEach(function(state) {
+      const option = document.createElement("option");
+      option.value = state;
+      option.textContent = state;
+      stateSelect.appendChild(option);
+    });
+  }
+}
+</script>
+
+</body>
+</html>
